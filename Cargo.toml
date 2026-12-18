@@ -1,0 +1,39 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/opentether-core",
+    "crates/opentether-bridge",
+    "crates/opentether-app",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+authors = ["OpenTether contributors"]
+repository = "https://github.com/nugamus/open-tether"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+type_complexity = "allow"
+too_many_arguments = "allow"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+
+# Keep debug builds usable for UI work: optimise dependencies (egui, image/jpeg, tokio, …)
+# fully and the workspace lightly. Without this the JPEG decoder alone takes ~33 ms/frame
+# in a dev build and makes live view + scrolling stutter.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3

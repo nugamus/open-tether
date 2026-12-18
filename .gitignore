@@ -1,0 +1,14 @@
+# Rust
+/target/
+crates/opentether-app/dist/
+
+# Local-only research and captured hardware data (not part of the release)
+research/
+**/.impeccable/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

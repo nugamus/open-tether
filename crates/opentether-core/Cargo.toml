@@ -1,0 +1,19 @@
+[package]
+name = "opentether-core"
+description = "Platform-neutral PTP/IP, discovery, settings and controller core for OpenTether"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+directories = "6"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+socket2 = { version = "0.6", features = ["all"] }
+
+[lints]
+workspace = true
